@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Игродом — детские игрушки для больших открытий.">
+  <title>Игродом — магазин детских игрушек</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo" aria-label="Игродом, главная"><span class="logo-mark" data-icon="logo"></span>игродом<span class="logo-dot">.</span></a>
+      <nav class="main-nav" aria-label="Магазин">
+        <a href="/#catalog">Каталог</a><a href="/#about">О магазине</a>
+      </nav>
+      <div class="header-actions">
+        <button id="account-button" class="header-button" type="button" aria-label="Войти"><span data-icon="user"></span><span id="account-label">Войти</span></button>
+        <button id="cart-button" class="header-button basket-button" type="button" aria-label="Корзина"><span data-icon="bag"></span><span class="basket-label">Корзина</span><span id="cart-count" class="count">0</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="store" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="hero-tag"><span data-icon="sparkle"></span> Магазин детских игрушек</span>
+        <h1 id="hero-title">Маленькие игрушки.<br><em>Большие открытия.</em></h1>
+        <p>Стройте города из кубиков, устраивайте гонки и берите любимого мишку в приключения.</p>
+        <a class="button primary" href="#catalog">Смотреть каталог</a>
+      </div>
+      <div class="hero-art"><img src="/assets/hero.webp" alt="Плюшевый мишка, жёлтая машинка и деревянная радуга" fetchpriority="high"></div>
+    </section>
+    <div class="features" aria-label="Условия магазина">
+      <div><span class="feature-icon purple" data-icon="blocks"></span><span>Игрушки от 2 лет</span></div>
+      <div><span class="feature-icon mint" data-icon="box"></span><span>Оплата при получении</span></div>
+      <div><span class="feature-icon peach" data-icon="truck"></span><span>Доставка по адресу</span></div>
+    </div>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-title">
+        <div><h2 id="catalog-title">Каталог игрушек</h2><p id="catalog-count" aria-live="polite">Загружаем каталог…</p></div>
+        <div class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Найти игрушку" aria-label="Найти игрушку"></div>
+      </div>
+      <div class="filters">
+        <div id="categories" class="categories" aria-label="Категории"></div>
+        <select id="sort" aria-label="Сортировка"><option value="popular">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+    <section id="about" class="about">
+      <div><h2>О магазине</h2><p>«Игродом» собирает игрушки для сюжетных игр, первых построек и подарков. Возраст, цена и наличие указаны в каждой карточке.</p></div>
+      <div><h3>Доставка и оплата</h3><p>Оставьте телефон и адрес при оформлении. Сотрудник свяжется с вами, чтобы согласовать доставку. Оплата при получении.</p></div>
+    </section>
+  </main>
+  <main id="workspace" class="wrap workspace" hidden></main>
+  <footer class="footer"><div class="wrap footer-inner"><a href="/" class="logo"><span class="logo-mark" data-icon="logo"></span>игродом<span class="logo-dot">.</span></a><span>Магазин детских игрушек</span><a href="/admin">Для сотрудников</a></div></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame"><button class="close" type="button" data-action="close" aria-label="Закрыть" data-icon="close"></button><div id="dialog-content"></div></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
